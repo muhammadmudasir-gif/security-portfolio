@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mudasir — security tooling &amp; web projects</title>
+<meta name="description" content="Cybersecurity tooling and web projects by Muhammad Mudasir: phishing detection, port scanning, password strength, log analysis, file integrity, firewall rules, OWASP assessment, IP reputation." />
+<style>
+  :root {
+    --bg: #0e1116; --panel: #151a21; --line: #232b36; --ink: #e8edf4; --muted: #94a3b8;
+    --accent: #5eead4; --accent-dim: #0f2f2b;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 64px 22px 90px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 30px; margin-bottom: 40px; }
+  .eyebrow { font: 700 11px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.03em; margin: 12px 0 12px; }
+  h1 span { color: var(--muted); }
+  .lede { color: var(--muted); max-width: 66ch; margin: 0; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .links a {
+    font: 600 13px var(--mono); text-decoration: none; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; background: var(--panel);
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  h2 { font-size: 13px; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; }
+  .card:hover { border-color: #33445a; }
+  .card .num { font: 700 11px var(--mono); color: var(--accent); letter-spacing: .1em; }
+  .card h3 { margin: 7px 0 7px; font-size: 17px; letter-spacing: -.01em; }
+  .card p { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); flex: 1; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tag { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: #1b222c; border-radius: 4px; padding: 3px 7px; }
+  .acts { display: flex; gap: 8px; }
+  .acts a {
+    font: 700 12px var(--mono); text-decoration: none; padding: 7px 11px; border-radius: 7px;
+    background: var(--accent); color: #06231f; border: 1px solid var(--accent);
+  }
+  .acts a.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .acts a:hover { filter: brightness(1.08); }
+  footer { margin-top: 44px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 13px; }
+  code { font-family: var(--mono); font-size: 12.5px; background: #1b222c; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Muhammad Mudasir · BS Computer Science</div>
+    <h1>Security tooling I built <span>to understand how attacks actually work.</span></h1>
+    <p class="lede">Eight hands-on cybersecurity projects: each one is a working Python tool with a test suite, a browser demo you can try, and a README explaining the trade-offs. Built to learn by breaking my own assumptions.</p>
+    <div class="links">
+      <a href="https://github.com/muhammadmudasir-gif">GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammadmudasir-gif/">LinkedIn</a>
+      <a href="https://www.instagram.com/muhi.codes/">Instagram</a>
+    </div>
+  </header>
+
+  <h2>Cybersecurity series — 8 tools</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>Phishing Email Detector</h3>
+      <p>Paste an email, get a risk score out of 100 with the exact reasons: spoofed sender, mismatched link text, raw IP links, urgency language, failed SPF/DKIM/DMARC.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">email security</span><span class="tag">17 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/phishing-email-detector/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/phishing-email-detector">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>Port Scanner</h3>
+      <p>Safe TCP connect scanner that refuses targets you have not said you are authorised to scan, plus an explorer that explains what each open port exposes and how to close it.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">networking</span><span class="tag">21 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/port-scanner/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/port-scanner">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>Password Strength Checker</h3>
+      <p>Entropy-aware scoring that catches <code>Password1!</code>, leet-speak dictionary words, keyboard walks and name-plus-year patterns. Runs entirely in your browser.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">crypto literacy</span><span class="tag">24 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/password-strength-checker/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/password-strength-checker">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">04</div>
+      <h3>Log Analyzer</h3>
+      <p>SOC-style triage for SSH auth and web access logs: brute force, password spraying, username enumeration, and the one that matters most, a success after repeated failures.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">blue team</span><span class="tag">37 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/log-analyzer/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/log-analyzer">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">05</div>
+      <h3>File Integrity Monitor</h3>
+      <p>Fingerprint a folder with SHA-256, then detect modified, added, deleted and renamed files. Tamper-evident baseline, symlink-safe, atomic writes.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">sha-256</span><span class="tag">51 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/file-integrity-monitor/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/file-integrity-monitor">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">06</div>
+      <h3>Mini Firewall Lab</h3>
+      <p>Send packets at a policy and watch first-match evaluation decide, then export the same policy as real UFW commands and see which rules can never fire.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">ufw</span><span class="tag">44 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/mini-firewall-lab/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/mini-firewall-lab">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">07</div>
+      <h3>Web App Vulnerability Assessment</h3>
+      <p>Passive, OWASP-mapped report on a web app's responses: missing headers, unsafe cookies, mixed content, leaked secrets, each with the exact fix.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">owasp top 10</span><span class="tag">56 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/web-vuln-assessment/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/web-vuln-assessment">Code</a></div>
+    </div>
+    <div class="card">
+      <div class="num">08</div>
+      <h3>IP Reputation Checker</h3>
+      <p>Classifies addresses offline (private, loopback, CGNAT, documentation, known scanners) and folds in AbuseIPDB threat intel when a key is present, with caching.</p>
+      <div class="tags"><span class="tag">python</span><span class="tag">threat intel</span><span class="tag">42 tests</span></div>
+      <div class="acts"><a href="https://muhammadmudasir-gif.github.io/ip-reputation-checker/">Live demo</a><a class="ghost" href="https://github.com/muhammadmudasir-gif/ip-reputation-checker">Code</a></div>
+    </div>
+  </div>
+
+  <footer>
+    Every project ships with a unittest suite and a browser demo that shares the same rules as the CLI, cross-checked against each other. Built with Python 3 and vanilla JavaScript, no frameworks.
+    <br /><br />
+    <a href="https://github.com/muhammadmudasir-gif" style="color:var(--accent)">github.com/muhammadmudasir-gif</a>
+  </footer>
+</div>
+</body>
+</html>
